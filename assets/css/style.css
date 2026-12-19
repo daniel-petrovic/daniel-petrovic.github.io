@@ -339,6 +339,10 @@ body.post-page .post-article {
   text-align: center;
 }
 
+.prose .grid-two figure {
+  margin: 0;
+}
+
 .prose figure img {
   margin: 0 auto 0.5rem;
 }

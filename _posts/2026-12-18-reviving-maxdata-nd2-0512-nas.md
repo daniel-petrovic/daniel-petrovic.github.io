@@ -9,9 +9,35 @@ tags:
   - fedora
 ---
 
-I bought a MaxData ND2 0512 on eBay in 2022 for little money. Recently I fitted it with a freshly formatted ext4 disk and wanted one writable share for my home network. The disk itself worked, but the NAS firmware had assumptions about its original disk layout that prevented Samba from starting. Here is what I found and changed, mostly so I have a reference when I next replace the disk.
+I bought a MaxData ND2 0512 on eBay in 2022, but did not get around to setting it up until late 2026.
 
-The box runs Linux `2.6.32.11-2.00.03-al`. My Fedora workstation sees the NAS at `192.168.0.17`; on the NAS, the 500 GB disk appears as `/dev/sda` with one data partition, `/dev/sda1`.
+<div class="grid-two">
+  <figure>
+    <img src="{{ '/assets/images/maxdata_01.jpg' | relative_url }}" alt="Front of the MaxData ND2 0512 NAS with its display showing the network address">
+    <figcaption>The MaxData ND2 0512 NAS.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/images/maxdata_02.jpg' | relative_url }}" alt="Inside the NAS, showing the circuit board and SATA connectors">
+    <figcaption>Inside the NAS.</figcaption>
+  </figure>
+</div>
+
+The box runs Linux `2.6.32.11-2.00.03-al`.
+
+## Checking the serial header
+
+I considered updating the kernel, but found little documentation for the board. I located a UART header and used a multimeter to identify the pins shown below:
+
+<figure>
+  <img src="{{ '/assets/images/maxdata_04_uart.jpg' | relative_url }}" alt="UART header on the NAS board, annotated from top to bottom: GND, TX, RX, VCC">
+  <figcaption>The UART header and the pin order I found.</figcaption>
+</figure>
+
+I hoped the serial connection might provide a way to recover from a failed bootloader or kernel change, perhaps using XMODEM or YMODEM. I tried several serial settings, but could not get readable output. I saw a burst of data immediately after power-on, followed by silence during boot. Without a working console or a confirmed recovery method, I left the kernel alone.
+
+I fitted the NAS with a freshly formatted 2.5-inch SATA disk with an ext4 partition and wanted one writable share for my home network. The disk itself worked, but the firmware assumed its original disk layout and would not start Samba. Here is what I found and changed, mostly as a reference for the next time I replace the disk.
+
+My Fedora workstation sees the NAS at `192.168.0.17`; on the NAS, the 500 GB disk appears as `/dev/sda` with one data partition, `/dev/sda1`.
 
 ## Connecting to an old SSH server
 
