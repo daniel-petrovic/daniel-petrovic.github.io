@@ -15,6 +15,11 @@ I had a spare ESP32-WROOM dev board on `/dev/ttyUSB0` and wanted a logic analyze
 
 The project claims captures up to 20 MHz, 8- and 16-bit modes, a 128,000-sample buffer and RLE compression, with the host talking to the board over UART0 at 921600 baud. Everything below is what it took to get from a bare board to a working capture on Fedora 44.
 
+<figure>
+  <img src="{{ '/assets/images/esp32_logic_analyzer.jpg' | relative_url }}" alt="Two ESP32 boards mounted on protoboard, the left one connected over USB with a jumper wire shorting GPIO22 and GPIO23">
+  <figcaption>The analyzer board on the left, connected over USB, with GPIO22 (CLK_OUT) and GPIO23 (CLK_IN) jumpered together for the clock loopback.</figcaption>
+</figure>
+
 ## Toolchain: arduino-cli instead of PlatformIO
 
 The repository ships a `platformio.ini`, but the host has Python 3.14 and PlatformIO's dependencies are not happy there yet. The project also supports Arduino with ESP32 core `3.3.7`, so I used `arduino-cli` as a headless Arduino IDE:

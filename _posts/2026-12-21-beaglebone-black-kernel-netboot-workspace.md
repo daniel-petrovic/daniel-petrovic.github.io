@@ -16,7 +16,12 @@ tags:
 
 After bringing the €6 BeagleBone Black back to life with Debian on a USB stick, the next thing I wanted was to boot a kernel I built myself. The dead eMMC is still dead, so the boot path stays the same: push SPL and U-Boot over UART, then let U-Boot fetch the kernel, device tree and initramfs over TFTP instead of reading them from a stick.
 
-What follows is how the workspace in `~/workspace/bbb` is put together, and the things that went wrong along the way. I kept it all behind a Makefile and a handful of scripts, mostly because I won't remember these commands in a month.
+What follows is how the workspace in `~/workspace/bbb` is put together, and the things that went wrong along the way. I kept it all behind a Makefile and a handful of scripts, mostly because I won't remember these commands in a month. The workspace is on Codeberg as [daniel-petrovic/bbb](https://codeberg.org/daniel-petrovic/bbb) — only the scripts, configs, device tree and initramfs files are in the repo, while the upstream sources and build output are fetched/generated locally with `make sources`.
+
+<figure>
+  <img src="{{ '/assets/images/bbb-tinylinux.jpg' | relative_url }}" alt="BeagleBone Black">
+  <figcaption>BeagleBone Black</figcaption>
+</figure>
 
 ## What is in the box
 
