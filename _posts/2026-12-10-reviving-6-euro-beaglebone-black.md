@@ -267,4 +267,4 @@ Linux BeagleBone 6.18.64-bone64 #1 SMP PREEMPT Tue Nov 17 20:43:14 UTC 2026 armv
 ```
 
 ### Next Steps for Standalone Booting
-Once I drop in a microSD card, the board won't even need the UART boot script—and by adding a single **10 kΩ pull-up resistor between `P8_43` (`SYSBOOT2`) and `P9_3` (`3.3V`)**, the AM335x processor will permanently skip the dead onboard eMMC and boot straight from the microSD card on every power-up without holding `S2`.
+I later put the bootloader on microSD and made this board start without holding `S2`. The working connection is a **10 kΩ pull-down from `P8_43` (`SYSBOOT2`) to `P8_1` (`GND`)**, fitted with power disconnected. S2 pulls this signal low; a pull-up to 3.3 V would be the wrong direction. The card preparation, wiring photo, and verified netboot are in the [follow-up post]({{ '/blog/beaglebone-black-sd-boot-dead-emmc/' | relative_url }}).
